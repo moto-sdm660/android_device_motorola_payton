@@ -73,10 +73,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     FM2
 
-# Gatekeeper
+# Gatekeeper (the software one comes with the ACK kernel support of sdm660-common)
+ifneq ($(TARGET_KERNEL_ACK),true)
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
+endif
 
 # Graphics
 # Dependencies of the Adreno V@0502.0 blobs (see proprietary-files.txt)
@@ -95,10 +97,12 @@ PRODUCT_PACKAGES += \
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
 
-# Keymaster
+# Keymaster (KeyMint comes with the ACK kernel support of sdm660-common)
+ifneq ($(TARGET_KERNEL_ACK),true)
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
+endif
 
 # Lineage Touch HAL
 PRODUCT_PACKAGES += \
