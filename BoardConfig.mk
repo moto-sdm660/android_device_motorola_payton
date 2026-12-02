@@ -46,6 +46,18 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
+ifeq ($(TARGET_KERNEL_ACK),true)
+# Kernel 6.12 (Android Common Kernel), a prebuilt: see prebuilt-kernel/README.md
+PAYTON_KERNEL_PREBUILT ?= $(DEVICE_PATH)/prebuilt-kernel/Image.gz-dtb
+TARGET_PREBUILT_KERNEL := $(PAYTON_KERNEL_PREBUILT)
+# No sepolicy for the 6.12 drivers yet
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
+# Bring-up kernel ("testing" branch): reboot to the bootloader on a panic and
+# dump kmsg and ramoops to /data every second
+BOARD_KERNEL_CMDLINE += panic=5 reboot=warm payton_reset_to_bootloader=1 payton_dump_period=1
+endif
+else
 TARGET_KERNEL_CONFIG := \
     vendor/sdm660-perf_defconfig \
     vendor/ext_config/moto-sdm660.config \
@@ -64,6 +76,7 @@ else
 # messages on consoles: at 115200 baud a full boot log storm stalls
 # printk with interrupts off. The log buffer still keeps everything.
 BOARD_KERNEL_CMDLINE += loglevel=3
+endif
 endif
 
 # HIDL

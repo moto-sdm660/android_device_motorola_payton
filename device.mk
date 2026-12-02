@@ -14,6 +14,9 @@
 # limitations under the License.
 #
 
+# Kernel 6.12 (Android Common Kernel), see device/motorola/sdm660-common/ack
+TARGET_KERNEL_ACK := true
+
 # Vendor blobs
 $(call inherit-product, vendor/motorola/payton/payton-vendor.mk)
 

@@ -1,0 +1,20 @@
+# DEBUG (TARGET_PAYTON_KERNEL_DEBUG): whole logcat to /data, readable from recovery.
+# init expands $, so the shell's ones are written $$.
+service zzpaytonlogcat /system/bin/sh -c "for i in 1 2 3 4 5 6 7 8 9 10; do /system/bin/logcat -b all -v threadtime -v monotonic >> /data/payton-logcat.txt 2>&1; echo == logcat exited $$? try $$i >> /data/payton-logcat.txt; sleep 2; done"
+    user root
+    group root system log
+    disabled
+    oneshot
+
+on post-fs-data
+    start zzpaytonlogcat
+
+# The phone usually ends these tests with a hard reset: flush the logcat to
+# disk every few seconds so it survives.
+service zzpaytonsync /system/bin/sh -c "while true; do sleep 3; sync; done"
+    user root
+    group root
+    disabled
+
+on post-fs-data
+    start zzpaytonsync
