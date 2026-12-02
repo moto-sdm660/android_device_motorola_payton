@@ -2,10 +2,10 @@
 
 `Image.gz-dtb` is the Android Common Kernel 6.12 of
 github.com/moto-sdm660/android_kernel_google_common-6.12, branch `master`,
-commit 3bd5a9e4e281 (Linux 6.12.96-4k-g3bd5a9e4e281), plus the payton dtb
+commit a5ac2673991a (Linux 6.12.96-4k-ga5ac2673991a), plus the payton dtb
 (`qcom/sdm630-motorola-payton.dtb`) appended.
 
-sha256: 9d06eb05e229e09dc8830ce6c6171d3ecdd3c79af6a5c54506fcafcda534e7f9
+sha256: c0dc731ddb1c507d3eb168b9a66c4d399d8fc98759cac6aa68bd3c07fbe3a97d
 
 Build:
 
