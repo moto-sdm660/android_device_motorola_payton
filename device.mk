@@ -93,6 +93,12 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.mapperextensions@1.0.vendor \
     vendor.qti.hardware.display.mapperextensions@1.1.vendor
 
+# Debug: whole logcat to /data (TARGET_PAYTON_KERNEL_DEBUG, bring-up kernels)
+ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/ack/zz-payton-logcat.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-payton-logcat.rc
+endif
+
 # Init
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
