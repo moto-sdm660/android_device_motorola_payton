@@ -50,8 +50,11 @@ ifeq ($(TARGET_KERNEL_ACK),true)
 # Kernel 6.12 (Android Common Kernel), a prebuilt: see prebuilt-kernel/README.md
 PAYTON_KERNEL_PREBUILT ?= $(DEVICE_PATH)/prebuilt-kernel/Image.gz-dtb
 TARGET_PREBUILT_KERNEL := $(PAYTON_KERNEL_PREBUILT)
-# No sepolicy for the 6.12 drivers yet
+# SELinux is enforcing; TARGET_PAYTON_PERMISSIVE := true boots permissive to
+# collect denials
+ifeq ($(TARGET_PAYTON_PERMISSIVE),true)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
 # Bring-up kernel ("testing" branch): reboot to the bootloader on a panic and
 # dump kmsg and ramoops to /data every second
