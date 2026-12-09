@@ -1,3 +1,9 @@
+# Bring-up builds: no ADB authentication prompt and ro.debuggable=1, so the
+# adb that init starts is a rooted, unauthenticated one from the first boot.
+# vendor/lineage/config/common.mk honours WITH_ADB_INSECURE; set it to false
+# (or pass WITH_ADB_INSECURE=false) for a release build.
+WITH_ADB_INSECURE ?= true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
