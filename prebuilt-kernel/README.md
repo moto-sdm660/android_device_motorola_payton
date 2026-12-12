@@ -1,11 +1,15 @@
 # Prebuilt kernel 6.12
 
 `Image.gz-dtb` is the Android Common Kernel 6.12 of
-github.com/moto-sdm660/android_kernel_google_common-6.12, branch `master`,
-commit a5ac2673991a (Linux 6.12.96-4k-ga5ac2673991a), plus the payton dtb
-(`qcom/sdm630-motorola-payton.dtb`) appended.
+github.com/moto-sdm660/android_kernel_google_common-6.12 plus the payton dtb
+(`qcom/sdm630-motorola-payton.dtb`) appended: branch `g90`, commit
+c99c8d35be26 (Linux 6.12.96-4k), the g90 test boot image. On top of the
+pre-alpha it has the tissot cross-port fixes, the PSCI OSI idle hierarchy
+with the MPM (system power collapse), the RPM master stats, the CPU DDR
+bandwidth vote, the KGSL CX/MX votes tied to the GPU power and the
+smd-rpm drop of unused boot clock votes at sync_state.
 
-sha256: c0dc731ddb1c507d3eb168b9a66c4d399d8fc98759cac6aa68bd3c07fbe3a97d
+sha256: 4adc51668a4cf0ac45e68e5f169aa48c0969c62ad87217bcea3ed95e65c8cafc
 
 Build:
 
