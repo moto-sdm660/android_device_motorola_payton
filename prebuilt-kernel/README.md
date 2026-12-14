@@ -2,14 +2,17 @@
 
 `Image.gz-dtb` is the Android Common Kernel 6.12 of
 github.com/moto-sdm660/android_kernel_google_common-6.12 plus the payton dtb
-(`qcom/sdm630-motorola-payton.dtb`) appended: branch `g90`, commit
-c99c8d35be26 (Linux 6.12.96-4k), the g90 test boot image. On top of the
-pre-alpha it has the tissot cross-port fixes, the PSCI OSI idle hierarchy
-with the MPM (system power collapse), the RPM master stats, the CPU DDR
-bandwidth vote, the KGSL CX/MX votes tied to the GPU power and the
-smd-rpm drop of unused boot clock votes at sync_state.
+(`qcom/sdm630-motorola-payton.dtb`) appended: branch `master`, commit
+91ef831715e7 (Linux 6.12.96-4k). On top of the pre-alpha it has the tissot
+cross-port fixes, the PSCI OSI idle hierarchy with the MPM (system power
+collapse), the CPU retention states requested as standby, the domain states
+held off during boot (cpuidle_psci_domain.hold_domain_states, released by
+sdm660-common's zz-ack-cpuidle.rc), the RPM master stats, the CPU DDR
+bandwidth vote, the KGSL CX/MX votes tied to the GPU power, the smd-rpm drop
+of unused boot clock votes at sync_state, the CCI probe order fix, the
+microSD I/O rail and the dwc3-qcom VBUS override restored on resume.
 
-sha256: 4adc51668a4cf0ac45e68e5f169aa48c0969c62ad87217bcea3ed95e65c8cafc
+sha256: 96ec4cdfc09a3d3caf18e5fc6db1c00a258a61a38615e6179fac2a8a8e151f17
 
 Build:
 
