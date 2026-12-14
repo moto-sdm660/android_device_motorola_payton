@@ -1,0 +1,4 @@
+# sysfs paths of the 6.12 (ACK) kernel that only payton has
+
+# Madera (CS47L35) headset jack
+genfscon sysfs /devices/platform/soc/c1b7000.spi/spi_master/spi0/spi0.0/madera-extcon/extcon u:object_r:sysfs_extcon:s0

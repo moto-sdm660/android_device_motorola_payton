@@ -50,6 +50,7 @@ ifeq ($(TARGET_KERNEL_ACK),true)
 # Kernel 6.12 (Android Common Kernel), a prebuilt: see prebuilt-kernel/README.md
 PAYTON_KERNEL_PREBUILT ?= $(DEVICE_PATH)/prebuilt-kernel/Image.gz-dtb
 TARGET_PREBUILT_KERNEL := $(PAYTON_KERNEL_PREBUILT)
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/ack
 # SELinux is enforcing; TARGET_PAYTON_PERMISSIVE := true boots permissive to
 # collect denials
 ifeq ($(TARGET_PAYTON_PERMISSIVE),true)
