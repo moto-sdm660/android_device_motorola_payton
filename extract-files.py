@@ -83,6 +83,12 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libvideobokeh.so'
     ): blob_fixup()
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    # Its PDAF workers are started with a pthread_attr_t that is never
+    # initialized: a 0-byte stack with no guard page. See
+    # shims/camera_pdaf/camera_pdaf_shim.c.
+    'vendor/lib/libS5k2l7Pdaf.so': blob_fixup()
+        .binary_regex_replace(b'\x00pthread_create\x00', b'\x00camshim_create\x00')
+        .add_needed('libcamera_pdaf_shim.so'),
     'vendor/lib/libmmcamera2_pproc_modules.so': blob_fixup()
         .binary_regex_replace(b'\x70\x72\x6F\x64\x75\x63\x74\x2E\x6D\x61\x6E\x75', b'\x70\x72\x6F\x64\x75\x63\x74\x2E\x6E\x6F\x70\x65'),
     'vendor/lib/libzaf_core.so': blob_fixup()
