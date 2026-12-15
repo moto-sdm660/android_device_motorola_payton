@@ -58,6 +58,10 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.payton \
     android.hardware.boot-service.payton.recovery
 
+# Camera
+PRODUCT_PACKAGES += \
+    libcamera_pdaf_shim
+
 # Fingerprint
 PRODUCT_PACKAGES += \
     FingerprintNavigation
