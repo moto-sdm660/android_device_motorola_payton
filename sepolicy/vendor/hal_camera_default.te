@@ -1,0 +1,5 @@
+# libcamera_media_shim looks up /sys/bus/media/devices/mediaN and
+# /sys/class/video4linux/videoN to tell a node ueventd has not made yet
+# from one that does not exist.
+allow hal_camera_default sysfs:dir search;
+allow hal_camera_default sysfs:lnk_file getattr;
