@@ -47,9 +47,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 ifeq ($(TARGET_KERNEL_ACK),true)
-# Kernel 6.12 (Android Common Kernel), a prebuilt: see prebuilt-kernel/README.md
-PAYTON_KERNEL_PREBUILT ?= $(DEVICE_PATH)/prebuilt-kernel/Image.gz-dtb
-TARGET_PREBUILT_KERNEL := $(PAYTON_KERNEL_PREBUILT)
+# Kernel 6.12 (Android Common Kernel)
+TARGET_KERNEL_CONFIG += vendor/payton.config
+BOARD_KERNEL_APPEND_DTBS := qcom/sdm630-motorola-payton.dtb
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/ack
 # SELinux is enforcing; TARGET_PAYTON_PERMISSIVE := true boots permissive to
 # collect denials
@@ -57,8 +57,8 @@ ifeq ($(TARGET_PAYTON_PERMISSIVE),true)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 endif
 ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
-# Bring-up kernel ("testing" branch): reboot to the bootloader on a panic and
-# dump kmsg and ramoops to /data every second
+# Bring-up kernels (the kernel's "testing" branch): reboot to the bootloader
+# on a panic and dump kmsg and ramoops to /data every second
 BOARD_KERNEL_CMDLINE += panic=5 reboot=warm payton_reset_to_bootloader=1 payton_dump_period=1
 endif
 else
