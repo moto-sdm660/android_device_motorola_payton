@@ -56,10 +56,23 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/ack
 ifeq ($(TARGET_PAYTON_PERMISSIVE),true)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 endif
+# TARGET_PAYTON_KERNEL_73 := true builds the 7.3 port instead of 6.12
+ifeq ($(TARGET_PAYTON_KERNEL_73),true)
+TARGET_KERNEL_SOURCE := kernel/motorola/sdm660-7.3
+endif
 ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
-# Bring-up kernels (the kernel's "testing" branch): reboot to the bootloader
-# on a panic and dump kmsg and ramoops to /data every second
+# Bring-up kernels (the kernel's "testing" branch). Every reset is warm and
+# lands in the bootloader with ramoops intact: restart requests panic first
+# (payton_panic_on_reboot), lockups, stalls and hung tasks panic, and the
+# panic prints every CPU's backtrace (pseudo-NMI reaches a CPU stuck with
+# interrupts off). kmsg and ramoops go to /data every second.
 BOARD_KERNEL_CMDLINE += panic=5 reboot=warm payton_reset_to_bootloader=1 payton_dump_period=1
+BOARD_KERNEL_CMDLINE += payton_panic_on_reboot=1 nmi_watchdog=panic softlockup_panic=1
+BOARD_KERNEL_CMDLINE += sysctl.kernel.hung_task_panic=1 sysctl.kernel.panic_on_rcu_stall=1
+BOARD_KERNEL_CMDLINE += workqueue.panic_on_stall=1 panic_sys_info=all_bt
+BOARD_KERNEL_CMDLINE += sysctl.kernel.hung_task_all_cpu_backtrace=1 irqchip.gicv3_pseudo_nmi=1
+# The pstore console only gets what is printed on the consoles
+BOARD_KERNEL_CMDLINE += loglevel=7
 endif
 else
 TARGET_KERNEL_CONFIG := \

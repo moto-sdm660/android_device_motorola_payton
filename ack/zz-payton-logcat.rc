@@ -1,4 +1,4 @@
-# DEBUG (TARGET_PAYTON_KERNEL_DEBUG): whole logcat to /data, readable from recovery.
+# DEBUG (TARGET_PAYTON_KERNEL_DEBUG): whole logcat and every pstore to /data, readable from recovery.
 # init expands $, so the shell's ones are written $$.
 service zzpaytonlogcat /system/bin/sh -c "for i in 1 2 3 4 5 6 7 8 9 10; do /system/bin/logcat -b all -v threadtime -v monotonic >> /data/payton-logcat.txt 2>&1; echo == logcat exited $$? try $$i >> /data/payton-logcat.txt; sleep 2; done"
     user root
@@ -18,3 +18,16 @@ service zzpaytonsync /system/bin/sh -c "while true; do sleep 3; sync; done"
 
 on post-fs-data
     start zzpaytonsync
+
+# Keep the pstore of every boot (the previous boot's kernel console, its
+# panic dumps and Android's pmsg) in /data/payton-pstore/<date>, with the PMIC
+# reset registers this boot logged (the reasons of the last reset), so a
+# second boot does not hide the first one's records.
+service zzpaytonpstore /system/bin/sh -c "d=/data/payton-pstore/$$(date +%Y%m%d-%H%M%S); mkdir -p $$d; ls -la /sys/fs/pstore > $$d/ls.txt 2>&1; cp /sys/fs/pstore/* $$d/; dmesg | grep -E 'payton: PON|pstore|ramoops|mmi_info' > $$d/reset.txt 2>&1; sync"
+    user root
+    group root system log
+    disabled
+    oneshot
+
+on post-fs-data
+    start zzpaytonpstore
