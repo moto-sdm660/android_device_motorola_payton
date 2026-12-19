@@ -43,6 +43,17 @@
       "ResetOnInit": true
     },
     {
+      "Name": "GPUMinFreq",
+      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+      "Values": [
+        "588000000",
+        "465000000",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
       "Name": "TAUclampMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
@@ -108,6 +119,12 @@
       "Value": "20"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreq",
+      "Duration": 0,
+      "Value": "465000000"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUPolicy0MinFreq",
       "Duration": 5000,
@@ -124,6 +141,12 @@
       "Node": "TAUclampMin",
       "Duration": 5000,
       "Value": "50"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinFreq",
+      "Duration": 5000,
+      "Value": "588000000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
