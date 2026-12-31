@@ -51,6 +51,8 @@ ifeq ($(TARGET_KERNEL_ACK),true)
 TARGET_KERNEL_CONFIG += vendor/payton.config
 BOARD_KERNEL_APPEND_DTBS := qcom/sdm630-motorola-payton.dtb
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/ack
+# A cold reset loses ramoops, and with it the reason of a crash
+BOARD_KERNEL_CMDLINE += reboot=warm
 # SELinux is enforcing; TARGET_PAYTON_PERMISSIVE := true boots permissive to
 # collect denials
 ifeq ($(TARGET_PAYTON_PERMISSIVE),true)
@@ -66,7 +68,7 @@ ifeq ($(TARGET_PAYTON_KERNEL_DEBUG),true)
 # (payton_panic_on_reboot), lockups, stalls and hung tasks panic, and the
 # panic prints every CPU's backtrace (pseudo-NMI reaches a CPU stuck with
 # interrupts off). kmsg and ramoops go to /data every second.
-BOARD_KERNEL_CMDLINE += panic=5 reboot=warm payton_reset_to_bootloader=1 payton_dump_period=1
+BOARD_KERNEL_CMDLINE += panic=5 payton_reset_to_bootloader=1 payton_dump_period=1
 BOARD_KERNEL_CMDLINE += payton_panic_on_reboot=1 nmi_watchdog=panic softlockup_panic=1
 BOARD_KERNEL_CMDLINE += sysctl.kernel.hung_task_panic=1 sysctl.kernel.panic_on_rcu_stall=1
 BOARD_KERNEL_CMDLINE += workqueue.panic_on_stall=1 panic_sys_info=all_bt
