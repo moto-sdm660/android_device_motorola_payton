@@ -1,0 +1,4 @@
+service vendor.usb_rescue /vendor/bin/usb_rescue
+    class late_start
+    user system
+    group system usb

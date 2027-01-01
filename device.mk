@@ -172,6 +172,10 @@ PRODUCT_PACKAGES_DEBUG += \
     bootctl \
     update_engine_client
 
+# USB: reconnect the link that the cellular radio kills
+PRODUCT_PACKAGES += \
+    usb_rescue
+
 # Inherit from motorola sdm660-common
 TARGET_MOTO_PLATFORM := sdm660
 TARGET_USES_OEM_AS_VENDOR := true

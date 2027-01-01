@@ -1,0 +1,34 @@
+//
+// SPDX-FileCopyrightText: 2027 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "usb_rescue",
+    srcs: [
+        "UsbWatch.cpp",
+        "main.cpp",
+    ],
+    init_rc: ["usb_rescue.rc"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    vendor: true,
+}
+
+cc_test_host {
+    name: "usb_rescue_test",
+    srcs: [
+        "UsbWatch.cpp",
+        "usb_rescue_test.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

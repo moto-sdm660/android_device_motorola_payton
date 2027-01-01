@@ -1,0 +1,13 @@
+type usb_rescue, domain;
+type usb_rescue_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(usb_rescue)
+
+# Bind the gadget again
+allow usb_rescue configfs:dir r_dir_perms;
+allow usb_rescue configfs:file rw_file_perms;
+
+# State of the controller and of the cable
+allow usb_rescue { sysfs sysfs_batteryinfo sysfs_udc }:dir r_dir_perms;
+allow usb_rescue { sysfs sysfs_batteryinfo }:file r_file_perms;
+allow usb_rescue { sysfs sysfs_batteryinfo }:lnk_file r_file_perms;
